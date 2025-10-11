@@ -4,6 +4,10 @@
   "description": "Interactive Gantt Chart extension using Vue 3 and Frappe Gantt",
   "version": "0.0.1",
   "publisher": "nojaja",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nojaja/vscode-gantt-sample"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
