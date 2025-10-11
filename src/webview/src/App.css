@@ -1,0 +1,70 @@
+.app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+}
+
+.header {
+  padding: 20px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.header h1 {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.header p {
+  margin: 0;
+  color: var(--vscode-descriptionForeground);
+  font-size: 14px;
+}
+
+.timeline-container {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+}
+
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Override vis-timeline styles for VS Code theme */
+.vis-timeline {
+  border: 1px solid var(--vscode-panel-border);
+  font-family: var(--vscode-font-family);
+  font-size: 12px;
+}
+
+.vis-item {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border-color: var(--vscode-button-border);
+}
+
+.vis-item.vis-selected {
+  background-color: var(--vscode-button-hoverBackground);
+  border-color: var(--vscode-focusBorder);
+}
+
+.vis-time-axis .vis-text {
+  color: var(--vscode-editor-foreground);
+}
+
+.vis-time-axis .vis-grid.vis-minor {
+  border-color: var(--vscode-panel-border);
+}
+
+.vis-time-axis .vis-grid.vis-major {
+  border-color: var(--vscode-panel-border);
+}
