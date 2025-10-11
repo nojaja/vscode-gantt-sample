@@ -12,10 +12,8 @@ export async function run(): Promise<void> {
 
     const testsRoot = path.resolve(__dirname, '..');
 
-    return new Promise(async (resolve, reject) => {
-        try {
-            const files = await glob('**/**.test.js', { cwd: testsRoot });
-
+    return new Promise((resolve, reject) => {
+        glob('**/**.test.js', { cwd: testsRoot }).then(files => {
             // Add files to the test suite
             files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
 
@@ -27,9 +25,9 @@ export async function run(): Promise<void> {
                     resolve();
                 }
             });
-        } catch (err) {
+        }).catch(err => {
             console.error(err);
             reject(err);
-        }
+        });
     });
 }

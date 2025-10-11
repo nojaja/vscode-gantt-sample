@@ -35,7 +35,8 @@
     "watch": "npm run watch:extension & npm run watch:webview",
     "watch:extension": "tsc -watch -p ./",
     "watch:webview": "cd src/webview && vite build --watch",
-    "pretest": "npm run compile",
+    "lint": "eslint src test --ext ts",
+    "pretest": "npm run compile && npm run lint",
     "test:e2e": "node ./out/test/e2e/index.js",
     "package": "vsce package",
     "publish": "vsce publish"

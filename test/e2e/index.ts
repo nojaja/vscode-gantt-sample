@@ -1,6 +1,5 @@
 import * as path from 'path';
 import { runTests } from '@vscode/test-electron';
-import { chromium, Browser, Page } from 'playwright';
 
 async function main() {
     try {

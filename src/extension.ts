@@ -5,7 +5,7 @@ import * as fs from 'fs';
 export function activate(context: vscode.ExtensionContext) {
     console.log('Gantt Chart extension is now active!');
 
-    let disposable = vscode.commands.registerCommand('gantt.openChart', () => {
+    const disposable = vscode.commands.registerCommand('gantt.openChart', () => {
         GanttPanel.createOrShow(context.extensionUri);
     });
 
@@ -71,7 +71,7 @@ class GanttPanel {
         );
     }
 
-    private _handleTaskUpdate(data: any) {
+    private _handleTaskUpdate(data: {id: number; content: string; start: string; end: string}) {
         vscode.window.showInformationMessage(
             `Task "${data.content}" updated: ${data.start} to ${data.end}`
         );
