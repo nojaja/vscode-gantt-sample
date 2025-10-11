@@ -144,3 +144,8 @@ out/
 
 # Webview build output
 src/webview/dist/
+
+# Compiled JS files
+*.js
+*.js.map
+!vite.config.js
