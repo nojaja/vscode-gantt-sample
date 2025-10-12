@@ -24,6 +24,9 @@ declare const acquireVsCodeApi: () => {
   postMessage: (message: unknown) => void;
 };
 
+// VS Code Webview API の取得
+// 処理概要: Webviewから拡張ホストへメッセージを送信するためのAPIを取得する
+// 実装理由: ファイル読み込み要求やタスク更新通知を拡張側へ送信するために必要
 const vscode = acquireVsCodeApi();
 
 export default defineComponent({
@@ -33,55 +36,97 @@ export default defineComponent({
     const viewMode = ref('Week');
     let ganttInstance: any = null;
 
+    /**
+     * 処理名: JSONファイル読み込み要求送信
+     * 処理概要: 拡張ホストへ'json'形式のファイルを選択するよう要求するメッセージを送信する
+     * 実装理由: Webview側では直接ファイルシステムへアクセスできないため、拡張側にファイル選択を委譲するため
+     */
     const loadJSON = () => {
       vscode.postMessage({ type: 'loadFile', payload: 'json' });
     };
 
+    /**
+     * 処理名: CSVファイル読み込み要求送信
+     * 処理概要: 拡張ホストへ'csv'形式のファイルを選択するよう要求するメッセージを送信する
+     * 実装理由: Webview側では直接ファイルシステムへアクセスできないため、拡張側にファイル選択を委譲するため
+     */
     const loadCSV = () => {
       vscode.postMessage({ type: 'loadFile', payload: 'csv' });
     };
 
+    /**
+     * 処理名: 表示モード切替
+     * 処理概要: viewModeの変更に応じてGanttインスタンスの表示モードを切り替える
+     * 実装理由: ユーザがDay/Week/Monthを選択した際にチャートの表示単位を更新するため
+     */
     const changeViewMode = () => {
+      // ganttInstanceが存在する場合のみ変更を適用する
       if (ganttInstance) {
         ganttInstance.change_view_mode(viewMode.value);
       }
     };
 
+    /**
+     * 処理名: 拡張からのメッセージ受信ハンドラ
+     * 処理概要: windowのmessageイベントを受け取り、message.typeに応じて処理を振り分ける
+     * 実装理由: 拡張側がファイルを読み込んだ際などの非同期通知を受け取り、適切なハンドラへ委譲するため
+     */
     const handleMessage = (event: MessageEvent) => {
       const message = event.data;
+      // メッセージ種別ごとに処理を分岐する
       switch (message.type) {
         case 'fileLoaded':
+          // 処理概要: ファイル読み込み完了通知を受け取り、ファイル内容を解析するハンドラを呼ぶ
+          // 実装理由: ファイルの内容をWebview側で解析してチャート表示に反映するため
           handleFileLoaded(message.payload);
           break;
       }
     };
 
+    /**
+     * 処理名: 読み込まれたファイル内容の解析・反映
+     * 処理概要: payloadのfileTypeに応じてJSONまたはCSVを解析し、タスク配列をGanttに反映する。
+     * 実装理由: 拡張が読み込んだファイルをWebview側でパースし、表示に利用するため
+     */
     const handleFileLoaded = (payload: { fileType: string; content: string }) => {
       try {
         let tasks;
+        // ファイルタイプごとにパース方法を分岐する
         if (payload.fileType === 'json') {
+          // JSONの場合はそのままパースする
           tasks = JSON.parse(payload.content);
         } else if (payload.fileType === 'csv') {
+          // CSVの場合は独自のparseCSVで行単位に分解してオブジェクト配列を作る
           tasks = parseCSV(payload.content);
         }
-        
+
+        // 解析結果があり、かつGanttが初期化済みであれば表示を更新する
         if (tasks && ganttInstance) {
           updateGanttTasks(ganttInstance, tasks);
         }
       } catch (error) {
+        // パース失敗時はコンソールにエラーを出す（UI通知は別途実装可能）
         console.error('Failed to parse file:', error);
       }
     };
 
+    /**
+     * 処理名: CSVパース
+     * 処理概要: CSV文字列を行ごとに分割し、先頭行をヘッダとして各行をオブジェクト化した配列を返す。
+     * 実装理由: CSV形式のデータをGanttが扱えるオブジェクト配列へ変換するため
+     */
     const parseCSV = (content: string) => {
       const lines = content.trim().split('\n');
+      // 行数がヘッダのみか空の場合は空配列を返す
       if (lines.length < 2) {
         return [];
       }
-      
+
+      // ヘッダ行をキーとして使用する
       const headers = lines[0].split(',').map(h => h.trim());
       const tasks = [];
-      
+
+      // 各データ行をヘッダに対応づけてオブジェクト化する
       for (let i = 1; i < lines.length; i++) {
         const values = lines[i].split(',').map(v => v.trim());
         const task: any = {};
@@ -90,7 +135,7 @@ export default defineComponent({
         });
         tasks.push(task);
       }
-      
+
       return tasks;
     };
 
