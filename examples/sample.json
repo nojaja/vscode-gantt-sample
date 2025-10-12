@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Task 1",
+    "name": "Design Phase",
+    "start": "2024-01-01",
+    "end": "2024-01-10",
+    "progress": 100,
+    "dependencies": ""
+  },
+  {
+    "id": "Task 2",
+    "name": "Development Phase",
+    "start": "2024-01-08",
+    "end": "2024-01-25",
+    "progress": 60,
+    "dependencies": "Task 1"
+  },
+  {
+    "id": "Task 3",
+    "name": "Testing Phase",
+    "start": "2024-01-20",
+    "end": "2024-02-05",
+    "progress": 30,
+    "dependencies": "Task 2"
+  },
+  {
+    "id": "Task 4",
+    "name": "Deployment",
+    "start": "2024-02-03",
+    "end": "2024-02-10",
+    "progress": 0,
+    "dependencies": "Task 3"
+  }
+]
