@@ -1,0 +1,66 @@
+{
+  "name": "vscode-gantt-extension",
+  "displayName": "VSCode Gantt Extension",
+  "publisher": "nojaja",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/extension.bundle.cjs",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "scripts": {
+    "build": "webpack --config ./webpack/webpack.config.js",
+    "lint": "eslint . --ext .ts,.vue",
+    "test": "jest",
+    "test:ci": "jest --coverage",
+    "e2e:cli": "node --loader ts-node/esm ./test/e2e/runTest.ts --cli",
+    "e2e:electron": "node --loader ts-node/esm ./test/e2e/runTest.ts --electron",
+    "docs": "typedoc --options typedoc.js",
+    "depcruise": "depcruise --config dependency-cruiser.rc.js src",
+    "prepare": "node -e \"console.log('prepare')\""
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gantt.openBoard",
+        "title": "Open Gantt Board"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onCommand:gantt.openBoard"
+  ],
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.9.0",
+    "@types/vscode": "^1.78.0",
+    "@typescript-eslint/eslint-plugin": "^8.46.0",
+    "@typescript-eslint/parser": "^8.46.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vue/compiler-sfc": "^3.3.4",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "eslint": "^8.44.0",
+    "eslint-plugin-jsdoc": "^39.6.0",
+    "eslint-plugin-sonarjs": "^0.22.0",
+    "html-webpack-plugin": "^5.5.0",
+    "jest": "^29.7.0",
+    "mocha": "^11.7.4",
+    "style-loader": "^3.3.1",
+    "ts-jest": "^29.4.5",
+    "ts-loader": "^9.4.2",
+    "ts-node": "^10.9.2",
+    "typedoc": "^0.28.0",
+    "typedoc-plugin-markdown": "^4.9.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.3.4",
+    "vue-loader": "^17.0.1",
+    "webpack": "^5.99.8",
+    "webpack-cli": "^5.0.0"
+  },
+  "dependencies": {
+    "@visactor/vtable": "^1.22.0",
+    "@visactor/vtable-gantt": "^1.22.0"
+  }
+}
